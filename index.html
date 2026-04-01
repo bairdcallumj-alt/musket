@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musket Wars — Optimistic: Connecting Through Story (Full + Interactive)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#f9f7f4;        /* parchment */
+      --ink:#1c1c1c;       /* dark gunmetal ink */
+      --accent:#8b5e3c;    /* musket brown */
+      --deep:#4d4d4d;      /* steel grey */
+      --line:#d8d2ca;      /* soft line */
+      --good:#138a36;      /* green tick */
+      --bad:#c62828;       /* red cross */
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7}
+    header.banner{text-align:center;padding:2.2rem 1rem 1.2rem;border-bottom:4px double var(--line);background:linear-gradient(#fff,#f2f0ed)}
+    .title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.4rem);margin:0;color:var(--deep);text-transform:uppercase;letter-spacing:.5px}
+    .subtitle{margin-top:.4rem;font-style:italic;color:var(--accent);font-weight:600}
+    .controls{display:flex;justify-content:center;gap:.8rem;padding:1rem;border-top:1px solid var(--line);background:#f5f3ef}
+    .btn{background:#fff;border:2px solid var(--accent);color:var(--deep);padding:.55rem 1.1rem;border-radius:6px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600}
+    .btn:hover{background:var(--accent);color:#fff}
+    .container{max-width:980px;margin:2rem auto;padding:0 1rem}
+    .card{border:1px solid var(--line);background:var(--card);border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.08);margin-bottom:1.5rem}
+    summary{cursor:pointer;padding:.9rem 1rem;font-weight:700;background:#f0ece7;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--deep)}
+    details[open] summary{background:#e9e4de}
+    .content{padding:1rem 1.25rem}
+    .content p{margin:.8rem 0}
+    .stop{background:#fdf6f0;border:1px dashed var(--accent);border-radius:6px;padding:.7rem .9rem;margin-top:1rem;font-size:.95rem}
+    .stop strong{color:var(--deep)}
+    ol.q-list{counter-reset:q}
+    ol.q-list li{list-style:none;counter-increment:q;border:1px dashed var(--line);border-radius:6px;padding:.6rem .75rem;margin:.5rem 0;background:#fffdfa}
+    ol.q-list li::before{content: counter(q) ". ";font-weight:700;color:var(--accent);margin-right:.4rem}
+    .frame{border:1px solid var(--line);border-radius:6px;background:#fffdfa;padding:1rem}
+    .choice-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.6rem 0;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .choice-row .text{flex:1}
+    .pill{border:1px solid #ccc;border-radius:999px;padding:.35rem .7rem;background:#f7f6f4;cursor:pointer;font-weight:600}
+    .pill[aria-pressed="true"]{outline:2px solid var(--accent)}
+    .mark{font-weight:900;margin-left:.25rem}
+    .mark.good{color:var(--good)}
+    .mark.bad{color:var(--bad)}
+    .small{font-size:.92rem;color:#666}
+    .chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+    .chain{border:2px solid #ddd;border-radius:10px;background:#fff;padding:.7rem;cursor:pointer}
+    .chain:hover{border-color:var(--accent)}
+    .chain.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(139,94,60,.15) inset}
+    .chain .steps{display:flex;flex-direction:column;gap:.3rem}
+    .badge{display:inline-block;font-size:.75rem;background:#eee;color:#333;padding:.15rem .5rem;border-radius:6px;margin-right:.3rem}
+    .feedback{margin-top:.5rem;font-weight:700}
+    .tick{color:var(--good);font-weight:900}
+    .cross{color:var(--bad);font-weight:900}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}
+    .feature-chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #ccc;border-radius:999px;padding:.35rem .65rem;background:#fff;cursor:pointer;margin:.25rem .25rem .25rem 0}
+    .feature-chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(139,94,60,.12)}
+    .result{border-top:1px dashed #ddd;margin-top:.6rem;padding-top:.6rem}
+    @media print{.controls{display:none}}
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <h1 class="title">The Musket Wars</h1>
+    <p class="subtitle">Optimistic — Connecting Through Story (Y4–Y8)</p>
+    <div class="controls">
+      <button class="btn" id="openAll">Open All</button>
+      <button class="btn" id="closeAll">Close All</button>
+      <button class="btn" onclick="window.print()">Print / Save</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Full Narrative with Stop Points -->
+    <section class="card">
+      <details open>
+        <summary>Part I — Curiosity at the Box (Y4)</summary>
+        <div class="content">
+          <p>In the early 1800s, Māori encountered muskets for the first time. Unlike the <em>patu</em> or <em>taiaha</em>, which required strength, timing, and closeness, a musket was wood and iron: a shoulder‑fired barrel that spat fire and a round lead ball. One crack could drop a warrior from far away — a terrifying idea in a world of hand‑to‑hand skill. At first, muskets were curiosities: thunder in the valley, smoke curling across palisades, questions in the eyes of rangatira. Gift or curse?</p>
+          <div class="stop"><strong>Y4 Stop:</strong> Identify time markers and sequence. Which words show this is <em>new technology</em>? Pick two words that help you visualise the scene.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part II — Temptation of Power (Y5)</summary>
+        <div class="content">
+          <p>Curiosity became temptation. Chiefs saw that muskets changed the rules. Battles once fought with patu, mere, and taiaha might kill dozens; with muskets, coordinated <em>volleys</em> could drop hundreds in seconds. Hongi Hika of Ngāpuhi traded flax and timber to amass guns; other iwi raced to catch up. To lack muskets was to risk conquest. The box glowed: safety through strength — if you could gather enough firepower.</p>
+          <div class="stop"><strong>Y5 Stop:</strong> Give two <em>causes</em> iwi sought muskets and two <em>effects</em> on the balance of power. Highlight one phrase that creates tension.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part III — Opening the Lid (Y6)</summary>
+        <div class="content">
+          <p>The lid lifted when muskets were fired in battle. At Moremonui in 1807, Ngāpuhi and Ngāti Whātua clashed. Smoke and thunder shocked the warriors unused to killing at range. Although outcomes varied, the lesson was plain: muskets would decide future wars. From that moment, no iwi could stay unarmed. The musket era had begun.</p>
+          <div class="stop"><strong>Y6 Stop:</strong> Compare–contrast: how is a musket battle different from a taiaha battle (range, speed, casualties)? Pull a ≤10‑word quote that shows change and explain its effect.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part IV — Chaos Unleashed (Y7)</summary>
+        <div class="content">
+          <p>Between 1807 and 1845, warfare exploded. Tens of thousands were killed; entire villages burned; captives were enslaved; whakapapa lines scattered. Te Rauparaha of Ngāti Toa swept south with muskets, conquering and reshaping territories. The musket had unleashed monsters: fear, betrayal, and hunger for dominance. The land seemed to groan under the weight of war.</p>
+          <div class="stop"><strong>Y7 Stop:</strong> Identify narrative structure (beginning–complication–resolution). Which linking words shape the flow? Where do you see clear cause → effect?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part V — Hope at the Bottom (Y8)</summary>
+        <div class="content">
+          <p>By the mid‑1840s, balance returned as many iwi armed. New earthwork pā used trenches and angles to absorb gunfire; alliances turned from conquest to survival. Though scarred, iwi endured. Te reo, whakapapa, and mana survived. At the bottom of Pandora’s Box was hope — survival, resilience, and the chance to rebuild after chaos.</p>
+          <div class="stop"><strong>Y8 Stop:</strong> Evaluate style and symbolism. How does “hope at the bottom” shape meaning? Write a 3‑sentence evaluation using evidence.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Activities — Classic + Interactive -->
+    <section class="card">
+      <details open>
+        <summary>Activities — Text Structure, Style, and Features</summary>
+        <div class="content">
+
+          <h4>A. Feature Hunt</h4>
+          <ol class="q-list">
+            <li>Find two descriptive phrases that create strong imagery.</li>
+            <li>Highlight a heading. How does it guide the reader?</li>
+            <li>Circle one cause–effect link in Part II.</li>
+          </ol>
+
+          <h4>B. Structure Map</h4>
+          <ol class="q-list">
+            <li>Draw a five‑part arc (Curiosity → Temptation → Lid → Chaos → Hope).</li>
+            <li>Mark the turning point. Why is it key?</li>
+          </ol>
+
+          <h4>C. Style ID — Fact or Imagery? (Interactive)</h4>
+          <p class="small">Choose whether each sentence is <strong>Fact</strong> or <strong>Imagery</strong>. Instant ✅/❌ + score.</p>
+          <div id="style-choices">
+            <div class="choice-row" data-answer="imagery">
+              <div class="text">a) “Smoke curled across the palisades as thunder rolled from the valley.”</div>
+              <button class="pill" data-choice="fact">Fact</button>
+              <button class="pill" data-choice="imagery">Imagery</button>
+              <span class="mark"></span>
+            </div>
+            <div class="choice-row" data-answer="fact">
+              <div class="text">b) “Moremonui was fought in 1807 between Ngāpuhi and Ngāti Whātua.”</div>
+              <button class="pill" data-choice="fact">Fact</button>
+              <button class="pill" data-choice="imagery">Imagery</button>
+              <span class="mark"></span>
+            </div>
+            <div class="choice-row" data-answer="imagery">
+              <div class="text">c) “The land groaned under the weight of war.”</div>
+              <button class="pill" data-choice="fact">Fact</button>
+              <button class="pill" data-choice="imagery">Imagery</button>
+              <span class="mark"></span>
+            </div>
+            <div class="choice-row" data-answer="fact">
+              <div class="text">d) “Muskets are muzzle‑loaded firearms that fire a lead ball.”</div>
+              <button class="pill" data-choice="fact">Fact</button>
+              <button class="pill" data-choice="imagery">Imagery</button>
+              <span class="mark"></span>
+            </div>
+          </div>
+          <div class="result small" id="style-score"></div>
+
+          <h4>D. Cause → Effect Chains — Choose the Correct Sequence (Interactive)</h4>
+          <p class="small">Pick the chain that best captures the passage, then map the <em>text features</em> that show it.</p>
+          <div class="chains" id="chains">
+            <div class="chain" data-correct="false">
+              <div class="steps">
+                <span><span class="badge">1</span> Peaceful trade grows</span>
+                <span><span class="badge">2</span> Colonisation ends</span>
+                <span><span class="badge">3</span> No major conflicts</span>
+                <span><span class="badge">4</span> Prosperity everywhere</span>
+              </div>
+              <div class="feedback"></div>
+            </div>
+            <div class="chain" data-correct="true">
+              <div class="steps">
+                <span><span class="badge">1</span> Trade for muskets increases</span>
+                <span><span class="badge">2</span> Battles intensify with volleys</span>
+                <span><span class="badge">3</span> Displacement & enslavement rise</span>
+                <span><span class="badge">4</span> Balance returns; alliances rebuild</span>
+              </div>
+              <div class="feedback"></div>
+            </div>
+            <div class="chain" data-correct="false">
+              <div class="steps">
+                <span><span class="badge">1</span> Earthquakes cause evacuations</span>
+                <span><span class="badge">2</span> Food shortages lead to migration</span>
+                <span><span class="badge">3</span> Foreign aid restores order</span>
+                <span><span class="badge">4</span> Wars end globally</span>
+              </div>
+              <div class="feedback"></div>
+            </div>
+          </div>
+          <div class="result" id="chain-result"></div>
+
+          <div class="frame" style="margin-top:1rem">
+            <h4>E. Map the Text Features (Interactive)</h4>
+            <p class="small">Choose the features that help a reader <em>see</em> this chain in the text. Then click <strong>Check</strong>.</p>
+            <div id="features">
+              <button class="feature-chip" data-feature="dates" aria-pressed="false">Dates / Time markers</button>
+              <button class="feature-chip" data-feature="headings" aria-pressed="false">Headings / Part labels</button>
+              <button class="feature-chip" data-feature="imagery" aria-pressed="false">Imagery</button>
+              <button class="feature-chip" data-feature="causeconnect" aria-pressed="false">Cause–effect connectives</button>
+              <button class="feature-chip" data-feature="dialogue" aria-pressed="false">Dialogue</button>
+              <button class="feature-chip" data-feature="footnotes" aria-pressed="false">Footnotes</button>
+            </div>
+            <p><button class="btn" id="check-features">Check</button></p>
+            <div class="result" id="feature-result"></div>
+          </div>
+
+          <h4>F. Draw, Trace, and Label Your Own Musket (Research Task)</h4>
+          <div class="frame">
+            <ol class="q-list">
+              <li>Find a “flintlock musket diagram” via safe search or library book.</li>
+              <li>Trace or sketch a side‑view outline.</li>
+              <li>Label: <em>barrel, stock, trigger, lock/flint mechanism, pan, frizzen/steel, muzzle, butt, ramrod</em>.</li>
+              <li>Explain the firing process in 3–4 sentences (spark → powder → bang).</li>
+            </ol>
+            <p class="small"><strong>Challenge:</strong> Show how a volley increases casualties vs close‑range weapons (range, speed, surprise).</p>
+          </div>
+
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    Musket Wars — Full Narrative + Interactive • Brown & Silver Theme • © Manurewa Intermediate Literacy
+  </footer>
+
+  <script>
+    // Open/Close all details
+    document.getElementById('openAll').addEventListener('click',()=>{
+      document.querySelectorAll('details').forEach(d=>d.open=true)
+    });
+    document.getElementById('closeAll').addEventListener('click',()=>{
+      document.querySelectorAll('details').forEach(d=>d.open=false)
+    });
+
+    // Style ID interaction
+    (function(){
+      const container = document.getElementById('style-choices');
+      let score = 0, total = 0;
+      const rows = container.querySelectorAll('.choice-row');
+      total = rows.length;
+      rows.forEach(row=>{
+        const answer = row.getAttribute('data-answer');
+        const mark = row.querySelector('.mark');
+        const buttons = row.querySelectorAll('.pill');
+        buttons.forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            // toggle pressed state
+            buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+            btn.setAttribute('aria-pressed','true');
+            const choice = btn.getAttribute('data-choice');
+            if(choice === answer){
+              mark.textContent = ' ✅';
+              mark.className = 'mark good';
+            } else {
+              mark.textContent = ' ❌';
+              mark.className = 'mark bad';
+            }
+            // Recompute score
+            score = 0;
+            rows.forEach(r=>{
+              const m = r.querySelector('.mark');
+              if(m && m.classList.contains('good')) score++;
+            });
+            document.getElementById('style-score').textContent = `Score: ${score} / ${total}`;
+          });
+        });
+      });
+    })();
+
+    // Cause→Effect chain selection
+    (function(){
+      const chains = document.querySelectorAll('.chain');
+      const result = document.getElementById('chain-result');
+      chains.forEach(c=>{
+        c.addEventListener('click', ()=>{
+          chains.forEach(x=>x.classList.remove('selected'));
+          c.classList.add('selected');
+          const correct = c.getAttribute('data-correct') === 'true';
+          const fb = c.querySelector('.feedback');
+          // reset feedback
+          document.querySelectorAll('.chain .feedback').forEach(f => f.textContent = '');
+          if(correct){
+            fb.innerHTML = '<span class="tick">✅ Correct chain</span>';
+            result.innerHTML = '<p><strong>Why this works:</strong> It matches the passage: <em>Trade for muskets → Volley intensity → Displacement/enslavement → Balance & alliances</em>.</p>';
+          } else {
+            fb.innerHTML = '<span class="cross">❌ Try again</span>';
+            result.textContent = '';
+          }
+        });
+      });
+    })();
+
+    // Feature mapping check
+    (function(){
+      const correctSet = new Set(['dates','headings','imagery','causeconnect']);
+      const chips = document.querySelectorAll('.feature-chip');
+      chips.forEach(ch=>{
+        ch.addEventListener('click', ()=>{
+          const pressed = ch.getAttribute('aria-pressed') === 'true';
+          ch.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        });
+      });
+      document.getElementById('check-features').addEventListener('click', ()=>{
+        const selected = new Set();
+        document.querySelectorAll('.feature-chip[aria-pressed="true"]').forEach(ch=>{
+          selected.add(ch.getAttribute('data-feature'));
+        });
+        // Build feedback
+        const chosen = Array.from(selected);
+        const misses = Array.from(correctSet).filter(x=>!selected.has(x));
+        const extras = chosen.filter(x=>!correctSet.has(x));
+        let html = '';
+        html += `<p><strong>Your selection:</strong> ${chosen.length? chosen.join(', '): 'none'}</p>`;
+        html += `<p><span class="tick">✅ Must‑have features:</span> Dates, Headings/Parts, Imagery, Cause–effect connectives.</p>`;
+        if(misses.length){
+          html += `<p class="cross">Missing: ${misses.join(', ')}</p>`;
+        }
+        if(extras.length){
+          html += `<p class="cross">Not needed here: ${extras.join(', ')}</p>`;
+        }
+        if(!misses.length && !extras.length){
+          html += `<p class="tick"><strong>Excellent!</strong> You mapped the features accurately.</p>`;
+        }
+        document.getElementById('feature-result').innerHTML = html;
+      });
+    })();
+  </script>
+</body>
+</html>
